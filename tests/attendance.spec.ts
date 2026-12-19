@@ -5,8 +5,6 @@ test('applicants can change attendance with the keyboard on desktop and mobile',
   await goto('/', { waitUntil: 'hydration' })
 
   const group = page.getByRole('radiogroup', { name: 'How would you like to attend ASU?' })
-  await expect(group.getByRole('link', { name: 'Learn more - In-person' })).toHaveAttribute('href', 'https://www.asu.edu/about/locations-maps')
-  await expect(group.getByRole('link', { name: 'Learn more - Online' })).toHaveAttribute('href', 'https://asuonline.asu.edu/')
   const campus = group.getByRole('radio', { name: /In-person/ })
   const online = group.getByRole('radio', { name: /Online/ })
   await expect(group.getByRole('radio', { checked: true })).toHaveCount(0)
@@ -25,6 +23,37 @@ test('applicants can change attendance with the keyboard on desktop and mobile',
 })
 
 for (const width of [375, 1280]) {
+  test(`attendance drawers preserve the selected option at ${width}px`, async ({ page, goto }) => {
+    await page.setViewportSize({ width, height: 800 })
+    await goto('/', { waitUntil: 'hydration' })
+
+    const group = page.getByRole('radiogroup', { name: 'How would you like to attend ASU?' })
+    const campus = group.getByRole('button', { name: 'Learn more - In-person' })
+    const online = group.getByRole('button', { name: 'Learn more - Online' })
+    const drawer = page.getByRole('dialog')
+    await campus.click()
+    await expect(drawer).toHaveAccessibleName('In-person')
+    await expect(drawer).toHaveAttribute('data-side', 'right')
+    await expect(drawer).toHaveCSS('width', width === 375 ? '375px' : '576px')
+    await expect(drawer.getByRole('heading', { name: 'Campuses in metro Phoenix' })).toBeVisible()
+    await drawer.getByRole('button', { name: 'Back' }).click()
+    await expect(drawer).toBeHidden()
+    await expect(campus).toBeFocused()
+    await expect(group.getByRole('radio', { checked: true })).toHaveCount(0)
+
+    const inPerson = group.getByRole('radio', { name: /In-person/ })
+    await inPerson.click()
+    await online.focus()
+    await page.keyboard.press('Enter')
+    await expect(drawer).toHaveAccessibleName('ASU Online')
+    await expect(drawer.getByRole('heading', { name: 'Respected online degrees' })).toBeVisible()
+    await expect(drawer.getByRole('link', { name: /Apply here/ })).toHaveAttribute('href', /dgsadmissions/)
+    await page.keyboard.press('Escape')
+    await expect(drawer).toBeHidden()
+    await expect(online).toBeFocused()
+    await expect(inPerson).toBeChecked()
+  })
+
   test(`nondegree applicants get guidance based on their education at ${width}px`, async ({ page, goto }) => {
     await page.setViewportSize({ width, height: 800 })
     await goto('/', { waitUntil: 'hydration' })

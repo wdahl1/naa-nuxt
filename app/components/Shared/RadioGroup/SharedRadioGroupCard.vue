@@ -118,6 +118,10 @@ onMounted(() => {
 
         <template #description="{ item }">
           <span v-if="item.description">{{ item.description }}</span>
+          <slot
+            name="action"
+            :item="item"
+          />
           <ULink
             v-if="item.link"
             :to="item.link.to"

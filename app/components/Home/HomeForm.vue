@@ -37,15 +37,13 @@ const attendanceOptions = [
     value: 'in-person',
     label: 'In-person',
     description: 'I want to take most of my classes on campus or through ASU Sync.',
-    image: '/application-details/school.svg',
-    link: { to: 'https://www.asu.edu/about/locations-maps' }
+    image: '/application-details/school.svg'
   },
   {
     value: 'online',
     label: 'Online',
     description: 'I want to take most of my classes online where I can access my coursework anytime, anywhere.',
-    image: '/laptop-video.svg',
-    link: { to: 'https://asuonline.asu.edu/' }
+    image: '/laptop-video.svg'
   }
 ]
 
@@ -68,7 +66,11 @@ const degreeOptions = [
           label="How would you like to attend ASU?"
           class="max-w-xl"
           :items="attendanceOptions"
-        />
+        >
+          <template #action="{ item }">
+            <HomeAttendanceDrawer :online="item.value === 'online'" />
+          </template>
+        </SharedRadioGroupCard>
       </section>
       <section class="space-y-6 lg:col-span-5">
         <h2>
