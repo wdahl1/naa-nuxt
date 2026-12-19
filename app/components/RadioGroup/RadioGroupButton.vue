@@ -1,0 +1,34 @@
+<script setup lang="ts">
+defineProps<{
+  items: { label: string, value: string, disabled?: boolean }[]
+  legend?: string
+}>()
+
+const model = defineModel<string>()
+</script>
+
+<template>
+  <URadioGroup
+    v-model="model"
+    :items="items"
+    :legend="legend"
+    :aria-label="legend"
+    variant="card"
+    orientation="horizontal"
+    indicator="hidden"
+    :ui="{
+      fieldset: 'gap-4',
+      item: 'items-center bg-default p-4 text-muted shadow-sm has-data-[state=checked]:border-primary has-data-[state=checked]:bg-primary has-data-[state=checked]:text-inverted',
+      label: 'flex items-center gap-2 text-sm font-bold text-inherit lg:text-base'
+    }"
+  >
+    <template #label="{ item, modelValue }">
+      {{ item.label }}
+      <UIcon
+        :name="modelValue === item.value ? 'i-lucide-circle-check' : 'i-lucide-circle'"
+        aria-hidden="true"
+        class="size-4 shrink-0"
+      />
+    </template>
+  </URadioGroup>
+</template>
