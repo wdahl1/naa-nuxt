@@ -16,8 +16,8 @@ const scripts = [{
     :ui="{
       root: 'w-full',
       container: 'py-10 lg:py-12 gap-10 sm:gap-y-10 lg:gap-x-18 lg:grid-cols-[minmax(0,1fr)_520px]',
-      title: 'text-[34px]/[1.08] sm:text-[56px]/[1.05] tracking-[-0.035em] text-balance',
-      description: 'mt-3 sm:mt-5 max-w-[520px] text-[15px]/[1.55] sm:text-[17px]/[1.6]',
+      title: 'text-[2.25rem]/10 sm:text-[2.25rem]/10 md:text-[4rem]/17 tracking-[-0.035em] text-balance',
+      description: 'mt-3 sm:mt-5 max-w-[520px] text-xl/7 sm:text-xl/7 text-default',
       footer: 'mt-5 sm:mt-8'
     }"
     description="Everything you need to start, nothing you'll delete. Nuxt UI, Tailwind CSS, TypeScript and ESLint, configured and ready to go."
@@ -26,7 +26,7 @@ const scripts = [{
   >
     <template #footer>
       <UButton
-        class="h-11 px-4.5 rounded-lg font-semibold"
+        class="h-11 px-4.5 rounded-lg font-bold bg-secondary text-(--color-uds-900) hover:bg-secondary active:bg-secondary hover:underline"
         label="Get started"
         size="xl"
         target="_blank"
@@ -40,7 +40,7 @@ const scripts = [{
           :key="script.command"
           class="flex items-center justify-between gap-4 py-3 border-b border-muted"
         >
-          <dt class="font-mono text-[13px] text-highlighted">
+          <dt class="font-mono text-sm text-highlighted">
             {{ script.command }}
           </dt>
           <dd class="text-sm text-muted">

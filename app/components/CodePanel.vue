@@ -1,8 +1,8 @@
 <script lang="ts" setup>
-const KEYWORD = 'text-(--code-keyword)'
-const FUNCTION = 'text-(--code-function)'
-const ATTRIBUTE = 'text-(--code-attribute)'
-const STRING = 'text-(--code-string)'
+const KEYWORD = 'text-primary font-bold'
+const FUNCTION = 'text-highlighted font-bold'
+const ATTRIBUTE = 'text-primary'
+const STRING = 'text-muted'
 
 const appConfig = useAppConfig()
 
@@ -11,13 +11,13 @@ const files = [{
   value: 'config',
   slot: 'config' as const,
   tag: 'TS',
-  tagColor: 'var(--file-typescript)'
+  tagColor: 'var(--ui-primary)'
 }, {
   label: 'index.vue',
   value: 'page',
   slot: 'page' as const,
   tag: 'V',
-  tagColor: 'var(--file-vue)'
+  tagColor: 'var(--ui-text)'
 }]
 
 const snippets = computed(() => ({
@@ -75,7 +75,7 @@ const snippets = computed(() => ({
         /* The bottom border is drawn by the trigger until Reka UI mounts the
            indicator, so match the indicator's size and offset here or it
            jumps on hydration. */
-        trigger: 'h-11 grow-0 px-2.5 lg:px-3 gap-1.5 lg:gap-2 rounded-none font-mono text-xs lg:text-[13px] data-[state=active]:text-highlighted in-[[data-slot=list]:not(:has([data-slot=indicator]))]:data-[state=active]:after:h-0.5 in-[[data-slot=list]:not(:has([data-slot=indicator]))]:data-[state=active]:after:bottom-0',
+        trigger: 'h-11 grow-0 px-2.5 lg:px-3 gap-1.5 lg:gap-2 rounded-none text-xs lg:text-sm data-[state=active]:text-highlighted in-[[data-slot=list]:not(:has([data-slot=indicator]))]:data-[state=active]:after:h-0.5 in-[[data-slot=list]:not(:has([data-slot=indicator]))]:data-[state=active]:after:bottom-0',
         content: 'w-full rounded-none focus-visible:-outline-offset-3'
       }"
       :unmount-on-hide="false"
@@ -87,7 +87,7 @@ const snippets = computed(() => ({
         <span
           :style="{ color: item.tagColor }"
           aria-hidden="true"
-          class="font-sans text-[10px] font-bold"
+          class="font-sans text-xs font-bold"
         >{{ item.tag }}</span>
       </template>
 
@@ -101,7 +101,7 @@ const snippets = computed(() => ({
         #[file.slot]
       >
         <div
-          class="py-4 lg:py-6 overflow-x-auto font-mono text-[11.5px]/[22px] lg:text-[15px]/7 text-default"
+          class="py-4 lg:py-6 overflow-x-auto font-mono text-xs lg:text-base text-default"
         >
           <div
             v-for="(line, index) in snippets[file.slot]"
@@ -123,7 +123,7 @@ const snippets = computed(() => ({
     </UTabs>
 
     <div class="flex lg:hidden items-center justify-between mt-3 px-1">
-      <span class="text-[13px] font-medium text-muted">Primary color</span>
+      <span class="text-sm font-medium text-muted">Primary color</span>
 
       <ColorPicker/>
     </div>

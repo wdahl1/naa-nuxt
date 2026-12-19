@@ -97,14 +97,14 @@ const links = [{
 
       <UFooter :ui="{ root: 'border-t border-muted', container: 'py-4 lg:py-4' }">
         <template #left>
-          <p class="text-[13px] text-dimmed">
+          <p class="text-sm text-dimmed">
             Get started by editing
             <code class="font-mono text-xs text-toned">app/pages/index.vue</code>
           </p>
         </template>
 
         <template #right>
-          <p class="hidden lg:block text-[13px] text-dimmed">
+          <p class="hidden lg:block text-sm text-dimmed">
             Built with
             <NuxtLink
               class="font-medium text-toned"

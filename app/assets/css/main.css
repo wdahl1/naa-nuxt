@@ -2,58 +2,96 @@
 @import "@nuxt/ui";
 
 @theme static {
-  --font-sans: 'Public Sans', sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
+  --font-sans: Arial, Helvetica, sans-serif;
+  --font-weight-medium: 400;
+  --font-weight-semibold: 700;
+  --text-sm--line-height: 1.125rem;
+  --text-xs--line-height: 1.125rem;
 
-  --color-green-50: #EFFDF5;
-  --color-green-100: #D9FBE8;
-  --color-green-200: #B3F5D1;
-  --color-green-300: #75EDAE;
-  --color-green-400: #00DC82;
-  --color-green-500: #00C16A;
-  --color-green-600: #00A155;
-  --color-green-700: #007F45;
-  --color-green-800: #016538;
-  --color-green-900: #0A5331;
-  --color-green-950: #052E16;
+  /* ASU Unity uses gold on dark surfaces and maroon on light surfaces. */
+  --color-asu-400: #FFC627;
+  --color-asu-500: #8C1D40;
+
+  /* Map Unity's seven grays to Nuxt UI's neutral scale. */
+  --color-uds-50: #FAFAFA;
+  --color-uds-100: #E8E8E8;
+  --color-uds-200: #D0D0D0;
+  --color-uds-300: #BFBFBF;
+  --color-uds-400: #747474;
+  --color-uds-500: #747474;
+  --color-uds-600: #484848;
+  --color-uds-700: #484848;
+  --color-uds-800: #191919;
+  --color-uds-900: #191919;
+  --color-uds-950: #000000;
+
+  --color-monochrome-400: var(--color-uds-50);
+  --color-monochrome-500: var(--color-uds-900);
 }
 
 @layer theme {
-  :root,
-  .light {
+  :root {
     --ui-container: 80rem;
-
-    --ui-text-dimmed: var(--ui-color-neutral-500);
-    --ui-text-muted: var(--ui-color-neutral-600);
-    --ui-text-highlighted: var(--ui-color-neutral-950);
-    --ui-border-muted: color-mix(in oklab, var(--ui-color-neutral-100), var(--ui-color-neutral-200));
-
-    --code-keyword: #7C3AED;
-    --code-function: #2563EB;
-    --code-attribute: #BE185D;
-    --code-string: var(--ui-color-neutral-700);
-    --code-highlight: color-mix(in oklab, var(--ui-color-neutral-950) 4%, transparent);
-
-    --file-typescript: #2563EB;
-    --file-vue: #15803D;
+    --ui-secondary: var(--color-asu-400);
+    --ui-error: #B72A2A;
+    --ui-info: #126877;
+    --ui-warning: #BD4800;
+    --ui-success: #446D12;
+    --ui-text: var(--color-uds-900);
+    --ui-text-highlighted: var(--ui-text);
+    --ui-text-muted: var(--color-uds-600);
+    --ui-text-dimmed: var(--ui-text-muted);
+    --ui-text-toned: var(--ui-text-muted);
+    --ui-text-inverted: var(--color-uds-50);
+    --ui-bg: #FFFFFF;
+    --ui-bg-muted: var(--color-uds-50);
+    --ui-border: var(--color-uds-300);
+    --ui-border-muted: var(--ui-border);
+    --code-highlight: var(--color-uds-100);
   }
 
   .dark {
-    --ui-bg: var(--ui-color-neutral-950);
-    --ui-bg-muted: color-mix(in oklab, var(--ui-color-neutral-950), var(--ui-color-neutral-900));
+    --ui-error: #FF7B7D;
+    --ui-info: #00B0F3;
+    --ui-warning: #FF8034;
+    --ui-success: #E9F5DB;
+    --ui-text: var(--color-uds-50);
+    --ui-text-muted: var(--ui-text);
+    --ui-text-inverted: var(--color-uds-900);
+    --ui-bg: var(--color-uds-900);
+    --ui-bg-muted: var(--color-uds-900);
+    --ui-bg-elevated: var(--color-uds-600);
+    --ui-border: var(--color-uds-600);
+    --code-highlight: var(--color-uds-600);
+  }
+}
 
-    --ui-text-dimmed: color-mix(in oklab, var(--ui-color-neutral-400), var(--ui-color-neutral-500));
-    --ui-text-muted: var(--ui-color-neutral-400);
-    --ui-text-highlighted: var(--ui-color-neutral-50);
-    --ui-border-muted: color-mix(in oklab, var(--ui-color-neutral-900), var(--ui-color-neutral-800));
+@layer base {
+  body {
+    font: 400 1rem/1.5rem var(--font-sans);
+  }
 
-    --code-keyword: #C4B5FD;
-    --code-function: #93C5FD;
-    --code-attribute: #F9A8D4;
-    --code-string: var(--ui-color-neutral-300);
-    --code-highlight: rgb(255 255 255 / 4%);
+  h1, h2, h3, h4, h5 {
+    font-weight: 700;
+    letter-spacing: -0.035em;
+  }
 
-    --file-typescript: #60A5FA;
-    --file-vue: #4ADE80;
+  h1 { font-size: 2.25rem; line-height: 2.5rem; }
+  h2 { font-size: 2rem; line-height: 2.125rem; }
+  h3 { font-size: 1.5rem; line-height: 1.75rem; }
+  h4 { font-size: 1.25rem; line-height: 1.625rem; }
+  h5 { font-size: 1rem; line-height: 1.5rem; }
+
+  h4, h5 { letter-spacing: -0.015em; }
+
+  @media (width >= 48rem) {
+    h1 { font-size: 4rem; line-height: 4.25rem; }
+    article h1 { font-size: 3rem; line-height: 3.25rem; }
+    h2 { font-size: 2.5rem; line-height: 2.75rem; }
+  }
+
+  p a {
+    color: var(--ui-primary);
+    text-decoration: underline;
   }
 }
