@@ -8,7 +8,7 @@ const {
   feedbackUrl = 'https://admission.asu.edu/contact'
 } = defineProps<{
   account?: { name: string, email: string, dashboard: string, profile: string }
-  admin?: { applicationId: string, home: string, search: string }
+  admin?: { applicationId: string }
   mode?: string
   showHelp?: boolean
   helpUrl?: string
@@ -16,12 +16,13 @@ const {
 }>()
 
 const emit = defineEmits<{ signOut: [], changeMode: [] }>()
+const { adminHomeUrl, adminViewUrl } = useRuntimeConfig().public
 const open = ref(false)
 
 const adminLinks = computed(() => admin
   ? [
-      { label: 'Admin home', icon: 'i-lucide-house', to: admin.home },
-      { label: 'Search for another application', icon: 'i-lucide-search', to: admin.search }
+      { label: 'Admin home', icon: 'i-lucide-house', to: adminHomeUrl },
+      { label: 'Search for another application', icon: 'i-lucide-search', to: adminViewUrl }
     ]
   : [])
 

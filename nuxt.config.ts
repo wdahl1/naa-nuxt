@@ -30,7 +30,12 @@ export default defineNuxtConfig({
   },
 
   runtimeConfig: {
+    apiBaseUrl: '',
+    asuDplBaseUrl: '',
     public: {
+      eassoLoginUrl: '',
+      adminHomeUrl: '',
+      adminViewUrl: '',
       // Set NUXT_PUBLIC_SITE_URL at build time for prerendered social images.
       siteUrl: ''
     }
@@ -38,6 +43,10 @@ export default defineNuxtConfig({
 
   routeRules: {
     '/': { prerender: true }
+  },
+
+  devServer: {
+    port: 8080
   },
 
   compatibilityDate: '2026-06-30',

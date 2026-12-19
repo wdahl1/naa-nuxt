@@ -1,5 +1,9 @@
 import { expect, test } from '@nuxt/test-utils/playwright'
 
+// Keep the login links testable on a clean checkout without a local .env.
+process.env.NUXT_PUBLIC_EASSO_LOGIN_URL ??= 'https://login.example.org/login?response_type=code&scope=openid%20email'
+const loginUrl = process.env.NUXT_PUBLIC_EASSO_LOGIN_URL
+
 test('applicants can change attendance with the keyboard on desktop and mobile', async ({ page, goto }) => {
   await page.setViewportSize({ width: 1280, height: 800 })
   await goto('/', { waitUntil: 'hydration' })
@@ -64,6 +68,7 @@ for (const width of [375, 1280]) {
     const guidance = page.locator('main [role="status"]')
     const next = page.getByRole('link', { name: 'Continue' })
     const dividers = page.locator('main [role="separator"]')
+    await expect(page.getByRole('link', { name: 'Sign in', exact: true })).toHaveAttribute('href', loginUrl)
     await expect(degree).toHaveCount(0)
     await expect(next).toHaveCount(0)
     await expect(dividers).toHaveCount(0)
@@ -77,6 +82,7 @@ for (const width of [375, 1280]) {
     await degree.getByRole('radio', { name: /^Yes,/ }).click()
     await expect(bachelors).toHaveCount(0)
     await expect(next).toBeVisible()
+    await expect(next).toHaveAttribute('href', loginUrl)
     await expect(dividers).toHaveCount(2)
 
     await degree.getByRole('radio', { name: /^No,/ }).click()
@@ -94,6 +100,7 @@ for (const width of [375, 1280]) {
     await previous.getByText('No', { exact: true }).click()
     await expect(guidance.getByRole('listitem')).toHaveCount(3)
     await expect(next).toBeVisible()
+    await expect(next).toHaveAttribute('href', loginUrl)
 
     await bachelors.getByText('Yes', { exact: true }).click()
     await expect(next).toHaveCount(0)
@@ -102,10 +109,12 @@ for (const width of [375, 1280]) {
 
     await previous.getByText('Yes', { exact: true }).click()
     await expect(guidance).toContainText('Welcome back')
-    await expect(guidance.getByRole('link')).toHaveAttribute('href', /readmission/)
+    await expect(guidance.getByRole('link', { name: 'Learn more about readmission' })).toHaveAttribute('href', /readmission/)
     await guidance.getByRole('button', { name: 'Apply to pursue a degree' }).click()
     await expect(degree.getByRole('radio', { name: /^Yes,/ })).toBeChecked()
     await expect(bachelors).toHaveCount(0)
+    await expect(page.getByRole('heading', { name: 'Now, let\'s get you started.' })).toBeFocused()
     await expect(next).toBeVisible()
+    await expect(next).toHaveAttribute('href', loginUrl)
   })
 }

@@ -30,12 +30,20 @@ it('opens the account menu, dismisses with Escape and emits sign out', async () 
   }
 })
 
-it('shows application controls in admin mode', async () => {
-  const admin = { applicationId: '123', home: '/', search: '/search' }
+it('shows application controls in admin mode', async ({ onTestFinished }) => {
+  const config = useRuntimeConfig().public
+  const { adminHomeUrl, adminViewUrl } = config
+  onTestFinished(() => {
+    Object.assign(config, { adminHomeUrl, adminViewUrl })
+  })
+  config.adminHomeUrl = 'https://admin.example.org'
+  config.adminViewUrl = 'https://admin.example.org/view-applications'
+  const admin = { applicationId: '123' }
   const header = await mountSuspended(AppHeader, { props: { account, admin, mode: 'In-person' } })
   expect(header.text()).toContain('123')
   expect(header.text()).not.toContain('Edit profile')
-  expect(header.get('a[href="/search"]').text()).toBe('Search for another application')
+  expect(header.get('a[href="https://admin.example.org"]').text()).toBe('Admin home')
+  expect(header.get('a[href="https://admin.example.org/view-applications"]').text()).toBe('Search for another application')
   await header.get('button').trigger('click')
   expect(header.emitted('changeMode')).toHaveLength(1)
   header.unmount()
