@@ -45,6 +45,12 @@ once with `pnpm run test --run`.
 
 ## Nuxt UI and styling
 
+- Treat Figma designs as guidance. When they conflict with the Unity theme
+  or Nuxt UI defaults, preserve the theme and component defaults. Only add
+  styling needed for layout or behavior the existing components cannot provide.
+- Prefer Nuxt UI icon props or `UIcon` with installed icon collections over
+  exported SVG icons. Keep original artwork for brand marks such as the ASU logo.
+
 - Check existing components and the Nuxt UI catalog before building a new
   control. Verify props, slots and events in the component's Markdown page
   or with the Nuxt UI MCP tools when available.

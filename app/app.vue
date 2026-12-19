@@ -1,10 +1,10 @@
 <script lang="ts" setup>
 useHead({
   meta: [
-    {name: 'viewport', content: 'width=device-width, initial-scale=1'}
+    { name: 'viewport', content: 'width=device-width, initial-scale=1' }
   ],
   link: [
-    {rel: 'icon', href: '/favicon.ico'}
+    { rel: 'icon', href: '/favicon.ico' }
   ],
   htmlAttrs: {
     lang: 'en'
@@ -22,77 +22,15 @@ useSeoMeta({
   ogImage: 'https://ui.nuxt.com/assets/templates/nuxt/starter-light.png',
   twitterCard: 'summary_large_image'
 })
-
-const links = [{
-  label: 'Docs',
-  to: 'https://ui.nuxt.com/docs/getting-started',
-  target: '_blank' as const
-}, {
-  label: 'Components',
-  to: 'https://ui.nuxt.com/docs/components',
-  target: '_blank' as const
-}, {
-  label: 'Templates',
-  to: 'https://ui.nuxt.com/templates',
-  target: '_blank' as const
-}]
 </script>
 
 <template>
   <UApp>
     <div class="flex flex-col min-h-screen">
-      <UHeader :ui="{ root: 'border-transparent' }">
-        <template #left>
-          <NuxtLink
-            class="focus-visible:outline-3 outline-primary/25 rounded-md p-1 -ms-1"
-            to="/"
-          >
-            <AppLogo class="w-auto h-6 shrink-0"/>
-          </NuxtLink>
-
-          <TemplateMenu/>
-        </template>
-
-        <template #right>
-          <UButton
-            v-for="link in links"
-            :key="link.label"
-            :label="link.label"
-            :target="link.target"
-            :to="link.to"
-            class="hidden lg:inline-flex font-medium text-muted hover:text-highlighted"
-            color="neutral"
-            variant="ghost"
-          />
-
-          <USeparator
-            class="hidden lg:block h-5 mx-2"
-            orientation="vertical"
-          />
-
-          <UButton
-            aria-label="GitHub"
-            color="neutral"
-            icon="i-simple-icons-github"
-            target="_blank"
-            to="https://github.com/nuxt-ui-templates/starter"
-            variant="ghost"
-          />
-
-          <UColorModeButton/>
-        </template>
-
-        <template #body>
-          <UNavigationMenu
-            :items="links"
-            class="-mx-2.5"
-            orientation="vertical"
-          />
-        </template>
-      </UHeader>
+      <AppHeader />
 
       <UMain class="flex-1 flex items-center min-h-0">
-        <NuxtPage/>
+        <NuxtPage />
       </UMain>
 
       <UFooter :ui="{ root: 'border-t border-muted', container: 'py-4 lg:py-4' }">
