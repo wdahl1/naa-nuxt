@@ -68,7 +68,7 @@ const degreeOptions = [
           :items="attendanceOptions"
         >
           <template #action="{ item }">
-            <HomeAttendanceDrawer :online="item.value === 'online'" />
+            <HomeAttendanceSlideover :online="item.value === 'online'" />
           </template>
         </SharedRadioGroupCard>
       </section>
