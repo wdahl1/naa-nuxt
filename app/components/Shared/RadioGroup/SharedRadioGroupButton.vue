@@ -1,34 +1,49 @@
 <script setup lang="ts">
-defineProps<{
+import type { FormFieldProps } from '@nuxt/ui'
+
+defineOptions({ inheritAttrs: false })
+
+withDefaults(defineProps<Pick<FormFieldProps, 'name' | 'label' | 'description' | 'hint' | 'help' | 'error' | 'required'> & {
   items: { label: string, value: string, disabled?: boolean }[]
   legend?: string
-}>()
+}>(), { error: undefined })
 
 const model = defineModel<string>()
 </script>
 
 <template>
-  <URadioGroup
-    v-model="model"
-    :items="items"
-    :legend="legend"
-    :aria-label="legend"
-    variant="card"
-    orientation="horizontal"
-    indicator="hidden"
-    :ui="{
-      fieldset: 'gap-4',
-      item: 'items-center bg-default p-4 text-muted shadow-sm has-data-[state=checked]:border-primary has-data-[state=checked]:bg-primary has-data-[state=checked]:text-inverted',
-      label: 'flex items-center gap-2 text-sm font-bold text-inherit lg:text-base'
-    }"
+  <UFormField
+    :name="name"
+    :label="label ?? legend"
+    :description="description"
+    :hint="hint"
+    :help="help"
+    :error="error"
+    :required="required"
   >
-    <template #label="{ item, modelValue }">
-      {{ item.label }}
-      <UIcon
-        :name="modelValue === item.value ? 'i-lucide-circle-check' : 'i-lucide-circle'"
-        aria-hidden="true"
-        class="size-4 shrink-0"
-      />
-    </template>
-  </URadioGroup>
+    <URadioGroup
+      v-model="model"
+      :items="items"
+      :required="required"
+      :aria-label="label ?? legend"
+      v-bind="$attrs"
+      variant="card"
+      orientation="horizontal"
+      indicator="hidden"
+      :ui="{
+        fieldset: 'gap-4',
+        item: 'items-center bg-default p-4 text-muted shadow-sm has-data-[state=checked]:border-primary has-data-[state=checked]:bg-primary has-data-[state=checked]:text-inverted',
+        label: 'flex items-center gap-2 text-sm font-bold text-inherit lg:text-base'
+      }"
+    >
+      <template #label="{ item, modelValue }">
+        {{ item.label }}
+        <UIcon
+          :name="modelValue === item.value ? 'i-lucide-circle-check' : 'i-lucide-circle'"
+          aria-hidden="true"
+          class="size-4 shrink-0"
+        />
+      </template>
+    </URadioGroup>
+  </UFormField>
 </template>

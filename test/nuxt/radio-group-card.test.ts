@@ -24,3 +24,20 @@ it('selects one card and respects disabled options', async () => {
   expect(radios[1]?.attributes('aria-checked')).toBe('true')
   group.unmount()
 })
+
+it('links the card group to its field label and validation feedback', async () => {
+  const group = await mountSuspended(SharedRadioGroupCard, {
+    props: { items, name: 'attendance', legend: 'Attendance', required: true, help: 'Choose one' }
+  })
+  const radios = group.get('[role="radiogroup"]')
+  expect(radios.attributes('aria-label')).toBe('Attendance')
+  expect(radios.attributes('aria-required')).toBe('true')
+  expect(group.get('fieldset').attributes('aria-describedby')).toContain(group.get('[data-slot="help"]').attributes('id'))
+
+  await group.setProps({ error: 'Attendance is required' })
+  const error = group.get('[data-slot="error"]')
+  expect(error.text()).toBe('Attendance is required')
+  expect(group.get('fieldset').attributes('aria-invalid')).toBe('true')
+  expect(group.get('fieldset').attributes('aria-describedby')).toContain(error.attributes('id'))
+  group.unmount()
+})
