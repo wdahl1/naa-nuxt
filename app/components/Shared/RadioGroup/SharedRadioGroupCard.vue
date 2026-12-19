@@ -8,6 +8,7 @@ interface CardItem {
   label: string
   description?: string
   icon?: string
+  image?: string
   link?: { to: string, label?: string }
   disabled?: boolean
 }
@@ -52,7 +53,7 @@ onMounted(() => {
       variant="card"
       indicator="end"
       :ui="{
-        fieldset: 'gap-4 lg:gap-6',
+        fieldset: 'gap-4 lg:flex-row lg:flex-wrap lg:gap-6',
         item: 'relative items-stretch p-6 lg:flex-1 lg:basis-56',
         container: 'absolute end-6 top-6',
         wrapper: 'me-0 flex min-w-0 flex-col gap-4 lg:text-center',
@@ -61,15 +62,23 @@ onMounted(() => {
       }"
     >
       <template #label="{ item }">
+        <img
+          v-if="item.image"
+          :src="item.image"
+          alt=""
+          width="56"
+          height="56"
+          class="size-10 lg:size-14"
+        >
         <UIcon
-          v-if="item.icon"
+          v-else-if="item.icon"
           :name="item.icon"
           aria-hidden="true"
           class="size-10 lg:size-16"
         />
         <strong
           class="text-base lg:text-2xl/7"
-          :class="{ 'pe-8 lg:pe-0': !item.icon }"
+          :class="{ 'pe-8 lg:pe-0': !item.icon && !item.image }"
         >
           {{ item.label }}
         </strong>
