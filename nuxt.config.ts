@@ -29,6 +29,13 @@ export default defineNuxtConfig({
     }
   },
 
+  runtimeConfig: {
+    public: {
+      // Set NUXT_PUBLIC_SITE_URL at build time for prerendered social images.
+      siteUrl: ''
+    }
+  },
+
   routeRules: {
     '/': { prerender: true }
   },

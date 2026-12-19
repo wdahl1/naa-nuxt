@@ -11,16 +11,26 @@ useHead({
   }
 })
 
-const title = 'Nuxt Starter Template'
-const description = 'A clean slate for your next Nuxt app. Everything you need to start, nothing you\'ll delete. Nuxt UI, Tailwind CSS, TypeScript and ESLint, configured and ready to go.'
+const title = 'ASU New American Application'
+const description = 'Start or continue your application for admission to Arizona State University with the ASU New American Application.'
+const { siteUrl } = useRuntimeConfig().public
+const logo = siteUrl ? new URL('/asu-logo.png', siteUrl).href : '/asu-logo.png'
+const logoAlt = 'Arizona State University logo'
 
 useSeoMeta({
   title,
   description,
+  ogType: 'website',
+  ogSiteName: title,
   ogTitle: title,
   ogDescription: description,
-  ogImage: 'https://ui.nuxt.com/assets/templates/nuxt/starter-light.png',
-  twitterCard: 'summary_large_image'
+  ogImage: logo,
+  ogImageAlt: logoAlt,
+  twitterCard: 'summary_large_image',
+  twitterTitle: title,
+  twitterDescription: description,
+  twitterImage: logo,
+  twitterImageAlt: logoAlt
 })
 </script>
 
