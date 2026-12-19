@@ -1,3 +1,3 @@
 <template>
-  <AppHero />
+  <HomeHero />
 </template>

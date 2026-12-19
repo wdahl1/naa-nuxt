@@ -1,6 +1,6 @@
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { expect, it } from 'vitest'
-import AppFooter from '~/components/AppFooter.vue'
+import AppFooter from '~/components/App/AppFooter.vue'
 
 it('provides university resources, rankings and policies in the global footer', async () => {
   const footer = await mountSuspended(AppFooter)

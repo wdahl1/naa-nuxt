@@ -24,9 +24,6 @@
   --color-uds-800: #191919;
   --color-uds-900: #191919;
   --color-uds-950: #000000;
-
-  --color-monochrome-400: var(--color-uds-50);
-  --color-monochrome-500: var(--color-uds-900);
 }
 
 @layer theme {
@@ -46,7 +43,6 @@
     --ui-text-inverted: var(--color-uds-50);
     --ui-border: var(--color-uds-300);
     --ui-border-muted: var(--ui-border);
-    --code-highlight: var(--ui-bg-muted);
   }
 
   .dark {
@@ -64,7 +60,6 @@
     --ui-bg-muted: var(--color-uds-900);
     --ui-bg-elevated: var(--color-uds-600);
     --ui-border: var(--color-uds-600);
-    --code-highlight: var(--color-uds-600);
   }
 }
 

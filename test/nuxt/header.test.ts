@@ -1,8 +1,14 @@
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { expect, it, vi } from 'vitest'
-import AppHeader from '~/components/AppHeader.vue'
+import AppHeader from '~/components/App/AppHeader.vue'
 
 const account = { name: 'Test User', email: 'test@example.org', dashboard: '/', profile: '/profile' }
+
+it('links the ASU logo to the application home page', async () => {
+  const header = await mountSuspended(AppHeader)
+  expect(header.get('a[aria-label="ASU home"]').attributes('href')).toBe('/')
+  header.unmount()
+})
 
 it('opens the account menu, dismisses with Escape and emits sign out', async () => {
   const header = await mountSuspended(AppHeader, { props: { account, showHelp: true }, attachTo: document.body })
