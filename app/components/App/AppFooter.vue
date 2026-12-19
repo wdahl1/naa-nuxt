@@ -23,6 +23,7 @@ const linkLayout = 'grid grid-flow-col grid-rows-[auto_auto_auto] grid-cols-[3fr
     class="bg-elevated"
     :ui="{
       top: 'bg-secondary py-6 lg:py-6',
+      container: 'py-6 lg:py-4',
       left: 'hidden',
       right: 'hidden',
       center: 'mt-0 justify-start'
@@ -53,7 +54,7 @@ const linkLayout = 'grid grid-flow-col grid-rows-[auto_auto_auto] grid-cols-[3fr
             alt="ASU rankings: Repeatedly ranked #1 on 30+ lists in the last 3 years"
             width="640"
             height="105"
-            class="w-80 max-w-full"
+            class="w-80"
           >
         </ULink>
       </UContainer>

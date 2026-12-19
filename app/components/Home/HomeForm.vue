@@ -27,6 +27,7 @@ const attendanceOptions = [
       v-model="attendance"
       name="attendance"
       label="How would you like to attend ASU?"
+      class="max-w-xl"
       :items="attendanceOptions"
     />
   </section>

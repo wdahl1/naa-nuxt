@@ -42,7 +42,7 @@ async function togglePlayback() {
   <UPageHero
     class="bg-inverted text-inverted"
     :ui="{
-      container: 'min-h-64 lg:min-h-96 lg:flex justify-end',
+      container: 'min-h-64 lg:min-h-96 lg:flex justify-end pb-6 sm:pb-6 lg:pb-12',
       wrapper: 'text-left',
       footer: 'mt-4 lg:mt-6 flex items-center justify-between'
     }"
@@ -86,17 +86,16 @@ async function togglePlayback() {
     </template>
 
     <template #footer>
-      <UButton
+      <SharedButton
         label="View application details"
-        color="secondary"
-        size="xl"
-        class="font-bold text-default"
+        color="gold"
+        :ui="{ base: 'px-6 lg:px-8 lg:py-4' }"
         @click="emit('viewApplicationDetails')"
       />
-      <UButton
+      <SharedButton
         v-if="desktop && !unavailable"
-        color="neutral"
-        size="xl"
+        color="gray"
+        :ui="{ base: 'bg-default/75 p-4 hover:bg-default' }"
         :icon="playing ? 'i-lucide-pause' : 'i-lucide-play'"
         :aria-label="playing ? 'Pause video' : 'Play video'"
         @click="togglePlayback"

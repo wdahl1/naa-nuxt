@@ -60,7 +60,16 @@ const mobileMenu = computed(() => [
 </script>
 
 <template>
-  <UHeader v-model:open="open">
+  <UHeader
+    v-model:open="open"
+    :ui="{
+      root: ['bg-default lg:h-24', admin && 'border-error/50'],
+      container: admin ? 'bg-error/5' : undefined,
+      left: 'gap-2 lg:gap-4',
+      right: 'gap-2 lg:gap-4',
+      body: 'space-y-4'
+    }"
+  >
     <template #left>
       <NuxtLink
         to="/"
@@ -72,7 +81,7 @@ const mobileMenu = computed(() => [
           alt=""
           width="1494"
           height="877"
-          class="h-12 w-auto"
+          class="h-12 w-auto lg:h-16"
         >
       </NuxtLink>
       <div
@@ -86,6 +95,8 @@ const mobileMenu = computed(() => [
       </div>
       <UBadge
         v-else-if="!mode"
+        color="neutral"
+        size="sm"
         class="lg:hidden"
       >
         Beta
@@ -95,25 +106,32 @@ const mobileMenu = computed(() => [
     <UNavigationMenu
       v-if="admin"
       :items="adminLinks"
+      :ui="{
+        list: 'gap-4',
+        link: 'rounded-full bg-default px-4 font-bold ring ring-default before:rounded-full'
+      }"
     />
 
     <template #right>
-      <UButton
+      <SharedButton
         v-if="mode"
-        color="neutral"
+        color="black"
+        size="md"
         variant="ghost"
         trailing-icon="i-lucide-circle-ellipsis"
+        :ui="{ trailingIcon: 'text-primary' }"
         @click="emit('changeMode')"
       >
         <span class="text-left">
-          <span class="block text-xs text-muted">Attending</span>
+          <span class="block text-xs text-muted uppercase">Attending</span>
           {{ mode }}
         </span>
-      </UButton>
-      <UButton
+      </SharedButton>
+      <SharedButton
         v-else-if="showHelp && !admin"
         class="hidden lg:inline-flex"
-        color="neutral"
+        color="black"
+        size="md"
         variant="outline"
         icon="i-lucide-circle-question-mark"
         label="Need help?"
@@ -124,8 +142,10 @@ const mobileMenu = computed(() => [
         :items="accountMenu"
         :content="{ align: 'end' }"
       >
-        <UButton
+        <SharedButton
           class="hidden lg:inline-flex"
+          color="gold"
+          :ui="{ base: 'p-4' }"
           icon="i-lucide-user"
           aria-label="Account menu"
         />
@@ -135,7 +155,7 @@ const mobileMenu = computed(() => [
     <template #body>
       <p
         v-if="!admin"
-        class="mb-4 text-sm"
+        class="bg-muted p-4 text-sm"
       >
         Help us improve the application and your admission experience.
         <NuxtLink :to="feedbackUrl">Provide feedback</NuxtLink>.
@@ -145,6 +165,7 @@ const mobileMenu = computed(() => [
         :name="account.name"
         :description="account.email"
         :avatar="{ icon: 'i-lucide-user' }"
+        :ui="{ avatar: 'bg-secondary text-default', name: 'font-bold' }"
       />
       <UNavigationMenu
         :items="mobileMenu"

@@ -32,7 +32,7 @@ const model = defineModel<string>()
       indicator="hidden"
       :ui="{
         fieldset: 'gap-4',
-        item: 'items-center bg-default p-4 text-muted shadow-sm has-data-[state=checked]:border-primary has-data-[state=checked]:bg-primary has-data-[state=checked]:text-inverted',
+        item: 'items-center rounded-md bg-default p-4 text-muted shadow-md has-data-[state=checked]:border-primary has-data-[state=checked]:bg-primary has-data-[state=checked]:text-inverted',
         label: 'flex items-center gap-2 text-sm font-bold text-inherit lg:text-base'
       }"
     >

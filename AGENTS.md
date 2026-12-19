@@ -45,19 +45,18 @@ once with `pnpm run test --run`.
 
 ## Nuxt UI and styling
 
-- Treat Figma designs as guidance. When they conflict with the Unity theme
-  or Nuxt UI defaults, preserve the theme and component defaults. Only add
-  styling needed for layout or behavior the existing components cannot provide.
+- Treat Figma designs as guidance. Preserve the Unity base theme, including
+  its colors, typography and spacing. Do not add custom CSS or override base
+  theme tokens or rules to style a component.
 - Prefer the original colored SVGs from Figma over library icons, as in
   `HomeApplicationDetails.vue`. Preserve brand artwork such as the ASU logo.
 
 - Check existing components and the Nuxt UI catalog before building a new
   control. Verify props, slots and events in the component's Markdown page
   or with the Nuxt UI MCP tools when available.
-- Start with component props such as `color`, `variant` and `size`. Use `class`
-  for root styling and `:ui` for individual slots. Put shared
-  [component defaults](https://ui.nuxt.com/raw/docs/getting-started/theme/components.md)
-  and color aliases in `app/app.config.ts`.
+- Start with Nuxt UI props such as `color`, `variant` and `size`. Use the
+  `:ui` prop to override Nuxt UI's default slot styles with theme utilities.
+  Use `class` for root layout. Keep component-specific changes local.
 - Keep Tailwind and Nuxt UI imports and shared light/dark theme variables in
   `app/assets/css/main.css`. Use [semantic colors](https://ui.nuxt.com/raw/docs/getting-started/theme/design-system.md)
   such as `text-muted`, `bg-default` and `border-muted`. ESLint rejects direct
