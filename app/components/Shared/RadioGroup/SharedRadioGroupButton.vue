@@ -36,14 +36,25 @@ const model = defineModel<string>()
       indicator="hidden"
       :ui="{
         fieldset: 'gap-4',
-        item: 'items-center bg-default p-4 text-muted shadow-md has-data-[state=checked]:border-primary has-data-[state=checked]:bg-primary has-data-[state=checked]:text-inverted',
+        item: 'items-center rounded-[5px] bg-default p-4 text-muted shadow-md has-data-[state=checked]:border-primary has-data-[state=checked]:bg-primary has-data-[state=checked]:text-inverted',
         label: 'flex items-center gap-2 text-sm font-bold text-inherit lg:text-base'
       }"
     >
       <template #label="{ item, modelValue }">
         {{ item.label }}
+        <span
+          v-if="modelValue === item.value"
+          aria-hidden="true"
+          class="flex size-4 shrink-0 items-center justify-center rounded-full bg-elevated text-primary"
+        >
+          <UIcon
+            name="i-lucide-check"
+            class="size-3.5"
+          />
+        </span>
         <UIcon
-          :name="modelValue === item.value ? 'i-lucide-circle-check' : 'i-lucide-circle'"
+          v-else
+          name="i-lucide-circle"
           aria-hidden="true"
           class="size-4 shrink-0"
         />
