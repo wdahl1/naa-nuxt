@@ -1,4 +1,6 @@
 <script setup lang="ts">
+const route = useRoute()
+
 function viewApplicationDetails() {
   const details = document.getElementById('application-details')
   if (!details) return
@@ -14,6 +16,16 @@ function viewApplicationDetails() {
   <div>
     <HomeHero @view-application-details="viewApplicationDetails" />
     <UContainer>
+      <ClientOnly>
+        <UAlert
+          v-if="route.query.signin === 'invalid' || route.query.signin === 'failed'"
+          color="error"
+          variant="soft"
+          class="mt-6"
+          title="We couldn’t sign you in."
+          description="Please start again using the Sign in button."
+        />
+      </ClientOnly>
       <HomeGradLink />
       <HomeForm />
     </UContainer>

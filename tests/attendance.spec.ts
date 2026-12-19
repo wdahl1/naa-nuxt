@@ -1,8 +1,6 @@
 import { expect, test } from '@nuxt/test-utils/playwright'
 
-// Keep the login links testable on a clean checkout without a local .env.
-process.env.NUXT_PUBLIC_EASSO_LOGIN_URL ??= 'https://login.example.org/login?response_type=code&scope=openid%20email'
-const loginUrl = process.env.NUXT_PUBLIC_EASSO_LOGIN_URL
+const loginUrl = '/easso/login'
 
 test('applicants can change attendance with the keyboard on desktop and mobile', async ({ page, goto }) => {
   await page.setViewportSize({ width: 1280, height: 800 })

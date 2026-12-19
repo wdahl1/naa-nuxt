@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const { eassoLoginUrl } = useRuntimeConfig().public
+const eassoLoginUrl = '/easso/login'
 const attendance = ref<string>()
 const degreeGoal = ref<string>()
 const hasBachelorsDegree = ref<string>()
@@ -79,6 +79,7 @@ const degreeOptions = [
         <p>Sign in to submit your application or start another.</p>
         <SharedButton
           :to="eassoLoginUrl"
+          external
           label="Sign in"
           size="md"
         />
@@ -121,6 +122,7 @@ const degreeOptions = [
           <p>You can use your Google account, ASURITE ID, or an email address and password.</p>
           <SharedButton
             :to="eassoLoginUrl"
+            external
             label="Continue"
             color="gold"
             :ui="{ base: 'px-8 py-4' }"
@@ -233,6 +235,7 @@ const degreeOptions = [
             <template #actions>
               <SharedButton
                 :to="eassoLoginUrl"
+                external
                 color="black"
                 label="Continue"
               />
