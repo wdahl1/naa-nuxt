@@ -1,6 +1,6 @@
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { expect, it } from 'vitest'
-import RadioGroupButton from '~/components/RadioGroup/RadioGroupButton.vue'
+import SharedRadioGroupButton from '~/components/Shared/RadioGroup/SharedRadioGroupButton.vue'
 
 const items = [
   { label: 'In person', value: 'campus' },
@@ -9,7 +9,7 @@ const items = [
 ]
 
 it('keeps one option selected and ignores disabled buttons', async () => {
-  const group = await mountSuspended(RadioGroupButton, {
+  const group = await mountSuspended(SharedRadioGroupButton, {
     props: { legend: 'Attendance', items, modelValue: 'campus' }
   })
   const campus = group.get('[role="radio"][value="campus"]')

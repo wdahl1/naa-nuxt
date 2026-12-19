@@ -2,7 +2,7 @@
   <div>
     <HomeHero />
     <UContainer>
-      <BannerGraduateDegree />
+      <HomeGradLink />
     </UContainer>
   </div>
 </template>

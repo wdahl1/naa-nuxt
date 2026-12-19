@@ -1,6 +1,6 @@
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { expect, it } from 'vitest'
-import RadioGroupCard from '~/components/RadioGroup/RadioGroupCard.vue'
+import SharedRadioGroupCard from '~/components/Shared/RadioGroup/SharedRadioGroupCard.vue'
 
 const items = [
   { value: 'campus', label: 'In person', icon: 'i-lucide-school', description: 'Attend classes on campus.' },
@@ -9,7 +9,7 @@ const items = [
 ]
 
 it('selects one card and respects disabled options', async () => {
-  const group = await mountSuspended(RadioGroupCard, {
+  const group = await mountSuspended(SharedRadioGroupCard, {
     props: { items, legend: 'Attendance', modelValue: 'campus' }
   })
   const radios = group.findAll('[role="radio"]')
