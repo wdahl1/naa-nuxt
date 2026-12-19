@@ -48,8 +48,8 @@ once with `pnpm run test --run`.
 - Treat Figma designs as guidance. When they conflict with the Unity theme
   or Nuxt UI defaults, preserve the theme and component defaults. Only add
   styling needed for layout or behavior the existing components cannot provide.
-- Prefer Nuxt UI icon props or `UIcon` with installed icon collections over
-  exported SVG icons. Keep original artwork for brand marks such as the ASU logo.
+- Prefer the original colored SVGs from Figma over library icons, as in
+  `HomeApplicationDetails.vue`. Preserve brand artwork such as the ASU logo.
 
 - Check existing components and the Nuxt UI catalog before building a new
   control. Verify props, slots and events in the component's Markdown page
@@ -62,7 +62,8 @@ once with `pnpm run test --run`.
   `app/assets/css/main.css`. Use [semantic colors](https://ui.nuxt.com/raw/docs/getting-started/theme/design-system.md)
   such as `text-muted`, `bg-default` and `border-muted`. ESLint rejects direct
   palette utilities, unknown classes and conflicting classes.
-- Use the installed Lucide and Simple Icons collections where possible.
+- For standard monochrome icons, prefer Nuxt UI icon props or `UIcon` with
+  the installed Lucide and Simple Icons collections.
   Give icon-only controls accessible names. Check keyboard focus, narrow
   screens and both color modes when changing interactive UI.
 

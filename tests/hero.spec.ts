@@ -24,3 +24,17 @@ test('desktop hero autoplays and its controls follow playback', async ({ page, g
   await expect(play).toBeHidden()
   await expect(page.getByRole('button', { name: 'View application details' })).toBeVisible()
 })
+
+for (const width of [375, 1280]) {
+  test(`hero scrolls to application details at ${width}px`, async ({ page, goto }) => {
+    await page.setViewportSize({ width, height: 600 })
+    await goto('/', { waitUntil: 'hydration' })
+
+    await page.getByRole('button', { name: 'View application details' }).click()
+
+    const details = page.getByRole('region', { name: 'Application details' })
+    await expect(details).toBeFocused()
+    await expect.poll(() => details.evaluate(element => element.getBoundingClientRect().top))
+      .toBeCloseTo(await page.locator('header').first().evaluate(header => header.getBoundingClientRect().bottom), 0)
+  })
+}

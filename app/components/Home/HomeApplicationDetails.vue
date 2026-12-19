@@ -24,11 +24,12 @@ const cardUi = { body: 'space-y-4' }
 
     <UPageGrid class="lg:grid-cols-4">
       <UCard :ui="cardUi">
-        <UIcon
-          name="i-lucide-clock"
-          class="block size-8"
-          aria-hidden="true"
-        />
+        <img
+          src="/application-details/clock.svg"
+          alt=""
+          width="32"
+          height="32"
+        >
         <h3>Time to apply</h3>
         <p>
           Allow about <strong class="bg-secondary px-1 text-default">30–60 minutes</strong>
@@ -37,11 +38,12 @@ const cardUi = { body: 'space-y-4' }
       </UCard>
 
       <UCard :ui="cardUi">
-        <UIcon
-          name="i-lucide-credit-card"
-          class="block size-8"
-          aria-hidden="true"
-        />
+        <img
+          src="/application-details/credit-card.svg"
+          alt=""
+          width="32"
+          height="32"
+        >
         <h3>Application fee</h3>
         <ul class="space-y-2">
           <li
@@ -54,21 +56,23 @@ const cardUi = { body: 'space-y-4' }
       </UCard>
 
       <UCard :ui="cardUi">
-        <UIcon
-          name="i-lucide-school"
-          class="block size-8"
-          aria-hidden="true"
-        />
+        <img
+          src="/application-details/school.svg"
+          alt=""
+          width="32"
+          height="32"
+        >
         <h3>School info</h3>
         <p>It will be handy to have your high school and previous college information available.</p>
       </UCard>
 
       <UCard :ui="cardUi">
-        <UIcon
-          name="i-lucide-circle-question-mark"
-          class="block size-8"
-          aria-hidden="true"
-        />
+        <img
+          src="/application-details/help.svg"
+          alt=""
+          width="32"
+          height="32"
+        >
         <h3>Help</h3>
         <div class="space-y-2 wrap-anywhere">
           <p>
