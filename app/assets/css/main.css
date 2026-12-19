@@ -28,6 +28,8 @@
 
 @layer theme {
   :root {
+    --ui-radius: 0rem;
+
     /* UContainer includes the two 32px outside margins in its width. */
     --ui-container: calc(1200px + 2 * 32px);
     --ui-secondary: var(--color-asu-400);

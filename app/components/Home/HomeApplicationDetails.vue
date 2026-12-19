@@ -9,7 +9,7 @@ const fees = [
   { label: 'ASU Online', amount: 75 }
 ]
 
-const cardUi = { root: 'rounded-none', body: 'space-y-4 p-6 lg:p-8' }
+const cardUi = { body: 'space-y-4 p-6 lg:p-8' }
 </script>
 
 <template>

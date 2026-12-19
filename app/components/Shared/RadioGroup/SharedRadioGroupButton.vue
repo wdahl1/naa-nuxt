@@ -6,15 +6,19 @@ defineOptions({ inheritAttrs: false })
 withDefaults(defineProps<Pick<FormFieldProps, 'name' | 'label' | 'description' | 'hint' | 'help' | 'error' | 'required'> & {
   items: { label: string, value: string, disabled?: boolean }[]
   legend?: string
+  optional?: boolean
+  tooltip?: string
 }>(), { error: undefined })
 
 const model = defineModel<string>()
 </script>
 
 <template>
-  <UFormField
+  <SharedFormField
     :name="name"
     :label="label ?? legend"
+    :optional="optional"
+    :tooltip="tooltip"
     :description="description"
     :hint="hint"
     :help="help"
@@ -32,7 +36,7 @@ const model = defineModel<string>()
       indicator="hidden"
       :ui="{
         fieldset: 'gap-4',
-        item: 'items-center rounded-md bg-default p-4 text-muted shadow-md has-data-[state=checked]:border-primary has-data-[state=checked]:bg-primary has-data-[state=checked]:text-inverted',
+        item: 'items-center bg-default p-4 text-muted shadow-md has-data-[state=checked]:border-primary has-data-[state=checked]:bg-primary has-data-[state=checked]:text-inverted',
         label: 'flex items-center gap-2 text-sm font-bold text-inherit lg:text-base'
       }"
     >
@@ -45,5 +49,5 @@ const model = defineModel<string>()
         />
       </template>
     </URadioGroup>
-  </UFormField>
+  </SharedFormField>
 </template>
