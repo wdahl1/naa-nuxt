@@ -31,7 +31,8 @@
 
 @layer theme {
   :root {
-    --ui-container: 80rem;
+    /* UContainer includes the two 32px outside margins in its width. */
+    --ui-container: calc(1200px + 2 * 32px);
     --ui-secondary: var(--color-asu-400);
     --ui-error: #B72A2A;
     --ui-info: #126877;
@@ -43,11 +44,9 @@
     --ui-text-dimmed: var(--ui-text-muted);
     --ui-text-toned: var(--ui-text-muted);
     --ui-text-inverted: var(--color-uds-50);
-    --ui-bg: #FFFFFF;
-    --ui-bg-muted: var(--color-uds-50);
     --ui-border: var(--color-uds-300);
     --ui-border-muted: var(--ui-border);
-    --code-highlight: var(--color-uds-100);
+    --code-highlight: var(--ui-bg-muted);
   }
 
   .dark {
@@ -56,13 +55,31 @@
     --ui-warning: #FF8034;
     --ui-success: #E9F5DB;
     --ui-text: var(--color-uds-50);
+    --ui-text-highlighted: var(--ui-text);
     --ui-text-muted: var(--ui-text);
+    --ui-text-dimmed: var(--ui-text);
+    --ui-text-toned: var(--ui-text);
     --ui-text-inverted: var(--color-uds-900);
     --ui-bg: var(--color-uds-900);
     --ui-bg-muted: var(--color-uds-900);
     --ui-bg-elevated: var(--color-uds-600);
     --ui-border: var(--color-uds-600);
     --code-highlight: var(--color-uds-600);
+  }
+}
+
+@utility uds-section {
+  width: 100%;
+  max-width: 1920px;
+  margin-inline: auto;
+
+  /* Consecutive sections on the same surface share one vertical gap.
+     A divider element or a background change keeps both sections padded. */
+  &.bg-default:not(.dark) + .uds-section.bg-default:not(.dark) > [data-slot="container"],
+  &.bg-muted + .uds-section.bg-muted > [data-slot="container"],
+  &.bg-elevated + .uds-section.bg-elevated > [data-slot="container"],
+  &.dark + .uds-section.dark > [data-slot="container"] {
+    padding-top: 0;
   }
 }
 

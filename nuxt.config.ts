@@ -18,6 +18,8 @@ export default defineNuxtConfig({
   css: ['~/assets/css/main.css'],
 
   ui: {
+    // Unity reserves dark backgrounds for individual content sections.
+    colorMode: false,
     eslint: {
       rules: {
         'no-unknown-classes': 'error',
@@ -28,7 +30,7 @@ export default defineNuxtConfig({
   },
 
   routeRules: {
-    '/': {prerender: true}
+    '/': { prerender: true }
   },
 
   compatibilityDate: '2026-06-30',

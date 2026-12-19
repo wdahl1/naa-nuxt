@@ -29,7 +29,7 @@ useSeoMeta({
     <div class="flex flex-col min-h-screen">
       <AppHeader />
 
-      <UMain class="flex-1 flex items-center min-h-0">
+      <UMain class="flex-1 min-h-0">
         <NuxtPage />
       </UMain>
 

@@ -101,6 +101,40 @@ Keep the tokens in `app/assets/css/main.css` and reuse them in components.
 Unity also defines `#CC2F2F` for general error indicators. The app uses
 `#E9F5DB` for dark-mode success text as a local fallback.
 
+### Backgrounds
+
+Follow the [Unity background guidelines](https://zeroheight.com/9f0b32a56/p/35969f-backgrounds).
+Keep the page white even when the device prefers dark mode. Reserve other
+backgrounds for occasional featured sections. Never fill a section with
+maroon or gold.
+
+- Use `bg-default` for white, `bg-muted` for Gray 7 and `bg-elevated` for
+  Gray 6. For Gray 1 with Gray 7 text, apply `dark bg-default text-default`
+  to the section only.
+- Apply fills to the outer section. Keep the inner content in its normal
+  container. `UPageHero` and `UPageSection` center and cap backgrounds at
+  1920px. Keep the global header and footer full width at every viewport.
+- Tile approved Unity patterns and place text on a solid backing. Add a
+  gradient overlay to background images and verify text contrast at each
+  responsive crop.
+
+### Spacing and layout
+
+Follow [Unity spacing and layout](https://zeroheight.com/9f0b32a56/p/72be37-spacing-and-layout).
+Use 8, 16, 24, 32, 40, 48, 56, 72 or 96px for layout spacing. Reserve 4px
+for tight details. Keep Tailwind's spacing unit intact so Nuxt UI controls
+retain their default sizing.
+
+- Use `UContainer` for centered content. Its maximum width includes 32px of
+  padding on each side, leaving 1200px for content. Avoid nested containers.
+- Below `lg`, use four fluid columns with 16px gutters. At `lg` and above,
+  use twelve columns with 24px gutters. Each column reaches 78px at full width.
+  Horizontal heroes and sections stack on mobile and split 6/6 on desktop.
+- Leave 48px between sections on mobile and 96px on desktop. Adjacent
+  `UPageHero` and `UPageSection` siblings on the same surface share the gap.
+  Put a divider such as `USeparator` between them or change the background
+  to retain the full spacing on both sides of the boundary.
+
 ### Typography
 
 Use Arial with Helvetica and sans-serif fallbacks. Use regular (400) for
