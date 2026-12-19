@@ -1,3 +1,8 @@
 <template>
-  <HomeHero />
+  <div>
+    <HomeHero />
+    <UContainer>
+      <BannerGraduateDegree />
+    </UContainer>
+  </div>
 </template>
