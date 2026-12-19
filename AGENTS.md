@@ -1,6 +1,6 @@
 # Working in naa-nuxt
 
-This repository uses Nuxt 4, Vue 3, TypeScript, Nuxt UI 4 and Tailwind CSS 4.
+This repository uses Nuxt 4, Vue 3, TypeScript, Nuxt UI 4, Tailwind CSS 4 and Zod 4.
 Check `package.json` and `pnpm-lock.yaml` for versions before applying examples.
 
 ## Setup and checks
@@ -42,6 +42,31 @@ once with `pnpm run test --run`.
   submissions. Use `useState` for shared SSR state and keep its value serializable.
 - Edit source files and configuration. Leave generated files in `.nuxt/`
   and `.output/` to Nuxt.
+
+## Validation with Zod
+
+- Use `import * as z from 'zod'` and Zod 4 schemas to validate untrusted
+  values such as route queries, request bodies, form inputs and API responses.
+  TypeScript annotations and `$fetch<T>` alone provide no runtime validation.
+- Keep schemas near their consumers. Put schemas used by both the app and
+  server in `shared/schemas/` and import them via `#shared/schemas/...`.
+  Derive types with `z.infer<typeof schema>`. When a transform changes the
+  type, use `z.input` for raw values and `z.output` for parsed values.
+- Prefer `schema.safeParse(value)` when invalid input needs a fallback or
+  user feedback. Check `result.success` and use `result.data` on success or
+  `result.error.issues` on failure. Use `parse` when a thrown `ZodError` is
+  appropriate. Use the async variants for async refinements or transforms.
+- Match each API's response format. For the admissions API, validate the
+  endpoint's `data` payload and check caught error bodies against the
+  `{ code: number, errors: string[] }` schema before reading messages.
+  Validate DPL responses directly. Preserve valid values like `false`, `0`,
+  empty strings and `null` when allowed by the endpoint.
+- Pass form schemas to [Nuxt UI Form](https://ui.nuxt.com/docs/components/form)
+  with `:schema` and match field names to schema paths. Validate submissions
+  again on the server. Show user-friendly messages without exposing raw
+  inputs, authorization codes or tokens.
+- Test valid and invalid inputs, including missing fields and any coercion
+  or transformation the schema performs.
 
 ## Nuxt UI and styling
 
@@ -174,4 +199,6 @@ color modes, including hover, focus and selected states.
 Use the [Nuxt index](https://nuxt.com/llms.txt) for framework questions and
 follow the `4.x` links. Use the [Nuxt UI index](https://ui.nuxt.com/llms.txt)
 for components, theming and integrations. Choose the Nuxt setup guides for
-this project. Both indexes link directly to Markdown pages.
+this project. Use the [Zod index](https://zod.dev/llms.txt) for Zod 4
+[schema definitions](https://zod.dev/api), [parsing and type inference](https://zod.dev/basics)
+and [error formatting](https://zod.dev/error-formatting).

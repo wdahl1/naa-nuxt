@@ -1,47 +1,47 @@
 import { defineHandler, deleteCookie, getCookie, getQuery, sendRedirect, setCookie, useRuntimeConfig } from 'nuxt/server'
-import type { ApiResult } from '#shared/types/api'
+import * as z from 'zod'
+import { apiErrorResponseSchema } from '#shared/schemas/api'
+
+const stateSchema = z.string().min(1)
+const callbackSchema = z.object({
+  code: z.string().regex(/^[!-~]{1,2048}$/),
+  error: z.never().optional()
+})
+const redirectUriSchema = z.url({ protocol: /^https?$/ })
+const tokenSchema = z.object({ accessToken: z.string().trim().min(1) })
+const fetchErrorSchema = z.object({ data: apiErrorResponseSchema }).transform(error => error.data)
 
 export default defineHandler(async (event) => {
   event.res.headers.set('Cache-Control', 'no-store')
   event.res.headers.set('Referrer-Policy', 'no-referrer')
 
-  const { code, state, error } = getQuery(event)
-  const expected = getCookie(event, 'easso-state')
-  if (!expected || state !== expected) {
+  const query = getQuery(event)
+  const state = stateSchema.safeParse(query.state)
+  if (!state.success || state.data !== getCookie(event, 'easso-state')) {
     return sendRedirect(event, '/?signin=invalid', 303)
   }
   deleteCookie(event, 'easso-state', { path: '/easso/callback' })
 
-  if (error !== undefined || typeof code !== 'string' || !/^[!-~]{1,2048}$/.test(code)) {
+  const callback = callbackSchema.safeParse(query)
+  const { eassoLoginUrl } = useRuntimeConfig().public
+  const redirectUri = redirectUriSchema.safeParse(URL.parse(eassoLoginUrl)?.searchParams.get('redirect_uri'))
+  if (!callback.success || !redirectUri.success) {
     return sendRedirect(event, '/?signin=failed', 303)
   }
 
-  const { apiBaseUrl, public: { eassoLoginUrl } } = useRuntimeConfig()
-  const redirectUri = URL.parse(eassoLoginUrl)?.searchParams.get('redirect_uri')
-  if (!apiBaseUrl || !redirectUri) {
-    return sendRedirect(event, '/?signin=failed', 303)
-  }
-
-  const result = await $fetch<ApiResult<{ accessToken: string }>>('/ug/oauth2/token', {
-    baseURL: apiBaseUrl,
-    method: 'POST',
-    headers: {
-      'Accept': 'application/aaa.v1+json',
-      'Content-Type': 'application/aaa.v1+json'
-    },
-    body: { code, redirectUri },
-    redirect: 'error',
-    retry: 0,
-    timeout: 10000
-  }).catch(() => null)
-
-  if (typeof result?.code !== 'number' || 'errors' in result) {
-    return sendRedirect(event, '/?signin=failed', 303)
-  }
-
-  const token = result.data?.accessToken
-  if (typeof token !== 'string' || !token.trim()) {
-    return sendRedirect(event, '/?signin=failed', 303)
+  let token: string
+  try {
+    const result = await apiFetch(event, '/ug/oauth2/token', {
+      method: 'POST',
+      body: { code: callback.data.code, redirectUri: redirectUri.data }
+    })
+    token = tokenSchema.parse(result.data).accessToken
+  } catch (cause) {
+    const failure = fetchErrorSchema.safeParse(cause)
+    const message = failure.data?.errors[0]?.trim()
+    const params = new URLSearchParams({ signin: 'failed' })
+    if (message) params.set('errorMessage', message)
+    return sendRedirect(event, `/?${params}`, 303)
   }
 
   setCookie(event, 'accessToken', token, {

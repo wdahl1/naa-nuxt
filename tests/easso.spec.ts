@@ -6,6 +6,7 @@ import { expect, test } from '@nuxt/test-utils/playwright'
 const redirectUrl = 'http://localhost:8080/easso/callback/'
 const loginUrl = `https://login.example.org/login?redirect_uri=${redirectUrl}&response_type=code&scope=openid%20email`
 const code = 'test-code+with/symbols='
+const firstError = 'Sign-in failed & <b>expired</b> + #1'
 let tokenRequests = 0
 
 async function startLogin(request: APIRequestContext) {
@@ -37,13 +38,21 @@ test.use({
       for await (const chunk of req) body += chunk
       const data = JSON.parse(body || '{}')
       res.setHeader('Content-Type', mediaType)
-      if (data.code === 'rejected' || data.code === 'api-error') {
-        res.statusCode = data.code === 'rejected' ? 401 : 200
-        res.end(JSON.stringify({ code: 401, errors: ['Invalid authorization code'] }))
+      if (data.code === 'rejected') {
+        res.statusCode = 401
+        res.end(JSON.stringify({ code: 401, errors: [firstError, 'Second message'] }))
+      } else if (data.code === 'empty-errors') {
+        res.writeHead(400).end(JSON.stringify({ code: 400, errors: [] }))
+      } else if (data.code === 'invalid-errors') {
+        res.writeHead(500).end(JSON.stringify({ code: 500, errors: 'Internal details' }))
       } else if (data.code === code && data.redirectUri === redirectUrl) {
         res.end(JSON.stringify({ code: 200, data: { accessToken: 'test-token' } }))
       } else if (data.code === 'malformed') {
         res.end(JSON.stringify({ code: '200', data: { accessToken: 'ignored' } }))
+      } else if (data.code === 'null-data') {
+        res.end(JSON.stringify({ code: 200, data: null }))
+      } else if (data.code === 'blank-token') {
+        res.end(JSON.stringify({ code: 200, data: { accessToken: '  ' } }))
       } else {
         res.end(JSON.stringify({ code: 200, data: {} }))
       }
@@ -101,8 +110,23 @@ test('rejects missing, stale and duplicate state before calling the token API', 
   expect(tokenRequests).toBe(before)
 })
 
+test('shows only the first API error as plain text after the sign-in redirect', async ({ page, goto }) => {
+  const state = await startLogin(page.request)
+  await goto(`/easso/callback/?state=${state}&code=rejected`, { waitUntil: 'hydration' })
+  const url = new URL(page.url())
+  expect(url.pathname).toBe('/')
+  expect([...url.searchParams]).toEqual([['signin', 'failed'], ['errorMessage', firstError]])
+  await expect(page.getByText(firstError, { exact: true })).toBeVisible()
+  await expect(page.getByText('Second message')).toHaveCount(0)
+  expect((await page.context().cookies()).some(cookie => cookie.name === 'accessToken')).toBe(false)
+})
+
 test('rejects missing, ambiguous and failed EASSO responses', async ({ page }) => {
-  for (const query of ['', 'code=', 'code=a&code=b', 'error=access_denied&code=abc', 'code=rejected', 'code=api-error', 'code=no-token', 'code=malformed']) {
+  for (const query of [
+    '', 'code=', 'code=a&code=b', 'error=access_denied&code=abc',
+    'code=empty-errors', 'code=invalid-errors', 'code=no-token',
+    'code=malformed', 'code=null-data', 'code=blank-token'
+  ]) {
     const state = await startLogin(page.request)
     const result = await page.request.get(`/easso/callback/?state=${state}&${query}`, { maxRedirects: 0 })
     expect(result.status()).toBe(303)

@@ -1,5 +1,12 @@
 <script setup lang="ts">
 const route = useRoute()
+const signInMessage = computed(() => {
+  const { signin, errorMessage } = route.query
+  if (signin === 'failed' && typeof errorMessage === 'string' && errorMessage.trim()) {
+    return errorMessage
+  }
+  return 'Please start again using the Sign in button.'
+})
 
 function viewApplicationDetails() {
   const details = document.getElementById('application-details')
@@ -23,7 +30,7 @@ function viewApplicationDetails() {
           variant="soft"
           class="mt-6"
           title="We couldn’t sign you in."
-          description="Please start again using the Sign in button."
+          :description="signInMessage"
         />
       </ClientOnly>
       <HomeGradLink />
