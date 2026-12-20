@@ -208,3 +208,11 @@ for components, theming and integrations. Choose the Nuxt setup guides for
 this project. Use the [Zod index](https://zod.dev/llms.txt) for Zod 4
 [schema definitions](https://zod.dev/api), [parsing and type inference](https://zod.dev/basics)
 and [error formatting](https://zod.dev/error-formatting).
+
+### ASU APIs
+
+- Use the [ADMS API documentation](https://api-dev.adms-aaa.apps.asu.edu/api/specs)
+  as a reference only. It may be out of date. Confirm request and response
+  formats against current API behavior before relying on them.
+- Consult the [DPL API documentation](https://api-dev.myasuplat-dpl.asu.edu/)
+  for DPL endpoints and request and response formats.
