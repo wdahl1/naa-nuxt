@@ -25,7 +25,15 @@ function viewApplicationDetails() {
     <UContainer>
       <ClientOnly>
         <UAlert
-          v-if="route.query.signin === 'invalid' || route.query.signin === 'failed'"
+          v-if="route.query.signin === 'expired'"
+          color="warning"
+          variant="soft"
+          class="mt-6"
+          title="Your session has expired."
+          description="Please sign in again to continue."
+        />
+        <UAlert
+          v-else-if="route.query.signin === 'invalid' || route.query.signin === 'failed'"
           color="error"
           variant="soft"
           class="mt-6"

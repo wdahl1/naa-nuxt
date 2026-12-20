@@ -40,6 +40,12 @@ once with `pnpm run test --run`.
   use `useFetch` for an endpoint or `useAsyncData` for custom async logic so
   hydration can reuse the server result. Use `$fetch` for actions such as form
   submissions. Use `useState` for shared SSR state and keep its value serializable.
+- For authenticated admissions requests, call `admsFetch(event, path)` in
+  Nitro and let its 401 error propagate. In the app, use
+  `useAdmsFetch('/api/...')` so expired sessions redirect home. For actions,
+  pass `immediate: false` and `watch: false`, then call `execute()` on demand.
+  The dashboard middleware checks cookie presence only. The admissions API
+  must authorize each protected request.
 - Edit source files and configuration. Leave generated files in `.nuxt/`
   and `.output/` to Nuxt.
 

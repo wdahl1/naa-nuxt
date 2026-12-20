@@ -1,6 +1,6 @@
 import { defineHandler, deleteCookie, getCookie, getQuery, sendRedirect, setCookie, useRuntimeConfig } from 'nuxt/server'
 import * as z from 'zod'
-import { apiErrorResponseSchema } from '#shared/schemas/api'
+import { admsErrorResponseSchema } from '#shared/schemas/adms'
 
 const stateSchema = z.string().min(1)
 const callbackSchema = z.object({
@@ -9,7 +9,7 @@ const callbackSchema = z.object({
 })
 const redirectUriSchema = z.url({ protocol: /^https?$/ })
 const tokenSchema = z.object({ accessToken: z.string().trim().min(1) })
-const fetchErrorSchema = z.object({ data: apiErrorResponseSchema }).transform(error => error.data)
+const fetchErrorSchema = z.object({ data: admsErrorResponseSchema }).transform(error => error.data)
 
 export default defineHandler(async (event) => {
   event.res.headers.set('Cache-Control', 'no-store')
@@ -31,7 +31,8 @@ export default defineHandler(async (event) => {
 
   let token: string
   try {
-    const result = await apiFetch(event, '/ug/oauth2/token', {
+    const result = await admsFetch(event, '/ug/oauth2/token', {
+      authenticated: false,
       method: 'POST',
       body: { code: callback.data.code, redirectUri: redirectUri.data }
     })
