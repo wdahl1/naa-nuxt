@@ -150,6 +150,20 @@ test('rejects missing, stale and duplicate state before calling the token API', 
   expect(tokenRequests).toBe(before)
 })
 
+test('keeps the sign-in alert readable and keyboard dismissible on narrow screens', async ({ page, goto }) => {
+  await page.setViewportSize({ width: 320, height: 720 })
+  await goto('/?signin=invalid', { waitUntil: 'hydration' })
+  const alert = page.getByRole('alert').filter({ hasText: 'We couldn’t sign you in.' })
+  await expect(alert).toContainText('Please start again using the Sign in button.')
+  await expect(alert.locator('[data-slot="title"]')).toHaveCSS('font-weight', '700')
+  await expect(alert.locator('[data-slot="icon"]')).toHaveCSS('width', '24px')
+  expect(await alert.evaluate(element => element.scrollWidth <= element.clientWidth)).toBe(true)
+  const close = alert.getByRole('button', { name: /close/i })
+  await close.focus()
+  await page.keyboard.press('Enter')
+  await expect(alert).toHaveCount(0)
+})
+
 test('shows only the first API error as plain text after the sign-in redirect', async ({ page, goto }) => {
   const state = await startLogin(page.request)
   await goto(`/easso/callback/?state=${state}&code=rejected`, { waitUntil: 'hydration' })
